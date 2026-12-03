@@ -1,0 +1,41 @@
+name: Restore original HerShe V3 pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-pages.yml'
+      - '.restore/pages.chunk*'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify original archive and unpack source HTML
+        run: |
+          node - <<'NODE'
+          const fs=require('fs'), zlib=require('zlib'), crypto=require('crypto');
+          let encoded='';
+          for (const n of [1,2,3]) encoded+=fs.readFileSync('.restore/pages.chunk'+n,'utf8').trim();
+          const compressed=Buffer.from(encoded,'base64');
+          const actual=crypto.createHash('sha256').update(compressed).digest('hex');
+          const expected='762881540df81a6b598d6595f1fc42e0d1a86fb24ecefc9a2d2242fcea8486f8';
+          if (actual!==expected) throw Error('Archive verification failed. Actual '+actual);
+          fs.writeFileSync('/tmp/hershe-original.tar',zlib.brotliDecompressSync(compressed));
+          console.log('Archive SHA256 verified');
+          NODE
+          tar -xf /tmp/hershe-original.tar -C .
+          test -f index.html
+      - name: Commit original website pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore original V3 website pages from verified archive"
+            git push
+          fi
