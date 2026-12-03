@@ -1,0 +1,29 @@
+name: Restore approved HerShe original logo
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-brand.yml'
+      - '.restore/logo.svg.br.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Restore original approved logo asset
+        run: |
+          node -e 'const fs=require("fs"),z=require("zlib");const b=Buffer.from(fs.readFileSync(".restore/logo.svg.br.b64","utf8").trim(),"base64");const x=z.brotliDecompressSync(b);fs.writeFileSync("assets/logo.svg",x);console.log("Restored "+x.length+" bytes");'
+      - name: Commit original asset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/logo.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore exact approved HerShe original SVG"
+            git push
+          fi
