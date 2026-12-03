@@ -26,3 +26,66 @@ form output[role="status"] { display: block; font-size: 0.9rem; color: var(--plu
   .heroart { width: 100%; }
   .footlinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Homepage visual refinement: preserves the exact approved HerShe logo */
+.homehero .heroart {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 520px;
+  width: 100%;
+  padding: 30px 22px 33px;
+  overflow: hidden;
+  border: 1px solid #f4d5e0;
+  border-radius: 30px;
+  background: linear-gradient(150deg, #FFF8FA 0%, #FCE3EA 100%);
+  box-shadow: 0 18px 50px rgba(112, 32, 68, .065);
+}
+.homehero .heroart .hero-kicker {
+  display: block;
+  position: static;
+  color: var(--plum);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.6;
+  letter-spacing: .17em;
+  text-align: center;
+}
+.homehero .heroart img {
+  display: block;
+  flex: 0 1 auto;
+  width: min(72%, 335px);
+  height: 340px;
+  max-height: 340px;
+  object-fit: contain;
+  margin: auto;
+  filter: none;
+}
+.homehero .heroart .artnote {
+  display: block;
+  position: static;
+  width: 100%;
+  margin: 0;
+  color: var(--plum);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(15px, 1.65vw, 19px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .005em;
+  text-align: center;
+  text-transform: none;
+}
+.homehero .heroart .art-sep { color: var(--rose); margin-inline: .17em; }
+@media (max-width: 900px) {
+  .homehero .heroart { max-width: 540px; min-height: 440px; padding: 26px 18px; }
+  .homehero .heroart img { height: 300px; max-height: 300px; width: min(68%, 290px); }
+}
+@media (max-width: 520px) {
+  .homehero .heroart { min-height: 370px; border-radius: 22px; padding: 20px 13px 23px; }
+  .homehero .heroart img { height: 250px; max-height: 250px; width: min(72%, 270px); }
+  .homehero .heroart .hero-kicker { font-size: 9px; letter-spacing: .14em; }
+  .homehero .heroart .artnote { font-size: 15px; }
+}
