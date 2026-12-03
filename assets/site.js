@@ -1,4 +1,70 @@
-const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
-// Add actual verified invitation URLs here before launch.
-const communityLinks={};document.querySelectorAll('[data-community]').forEach(el=>{const url=communityLinks[el.dataset.community];if(url&&/^https:\/\/(chat\.whatsapp\.com\/|whatsapp\.com\/channel\/)/.test(url)){const a=document.createElement('a');a.href=url;a.className='button';a.textContent='Open WhatsApp';a.rel='noopener noreferrer';el.replaceWith(a);}});
-document.querySelectorAll('form[data-kind]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));const blob=new Blob([`HerShe ${form.dataset.kind} — local preview only\nNot submitted\n`+Object.entries(data).map(([k,v])=>`${k}: ${v}`).join('\n')],{type:'text/plain'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`hershe-${form.dataset.kind}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);form.querySelector('output').textContent='Local download created. Nothing was submitted.';form.reset();}));
+"use strict";
+(() => {
+  const menu = document.querySelector(".menu");
+  const nav = document.querySelector("#nav") || document.querySelector("header nav");
+  function setMenu(open) {
+    if (!menu || !nav) return;
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+  }
+  if (menu && nav) {
+    menu.setAttribute("aria-label", "Toggle main navigation");
+    menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("click", (event) => {
+      if (nav.classList.contains("open") && !nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) setMenu(false);
+    });
+  }
+
+  // Use real, verified invite URLs only after the relevant groups are active.
+  const communityLinks = {};
+  document.querySelectorAll("[data-community]").forEach((placeholder) => {
+    const url = communityLinks[placeholder.dataset.community];
+    if (typeof url !== "string" || !/^https:\/\/(?:chat\.whatsapp\.com\/|www\.whatsapp\.com\/channel\/|whatsapp\.com\/channel\/)/i.test(url)) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.className = "button";
+    link.textContent = "Open WhatsApp";
+    link.rel = "noopener noreferrer";
+    link.target = "_blank";
+    placeholder.replaceWith(link);
+  });
+
+  document.querySelectorAll("form[data-kind]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const kind = form.dataset.kind === "newsletter" ? "newsletter" : "feedback";
+      const data = [...new FormData(form).entries()]
+        .filter(([, value]) => typeof value === "string")
+        .map(([key, value]) => key + ": " + value)
+        .join("\n");
+      const blob = new Blob(["HerShe " + kind + " draft\nSaved on your device — NOT submitted to HerShe.\n\n" + data], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "hershe-" + kind + "-draft.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const status = form.querySelector("output");
+      if (status) {
+        status.setAttribute("role", "status");
+        status.textContent = "Draft saved to your device. Nothing was sent to HerShe.";
+      }
+      form.reset();
+    });
+  });
+})();
