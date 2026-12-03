@@ -1,0 +1,37 @@
+name: Restore original HerShe V3 styling
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-style.yml'
+      - '.restore/original-style.br.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Restore original V3 CSS
+        run: |
+          node - <<'NODE'
+          const fs=require('fs'), zlib=require('zlib'), crypto=require('crypto');
+          const compressed=Buffer.from(fs.readFileSync('.restore/original-style.br.b64','utf8').trim(),'base64');
+          const source=zlib.brotliDecompressSync(compressed);
+          const actual=crypto.createHash('sha256').update(source).digest('hex');
+          if (actual!=='19e39b482b4f589dbf6dd2ace8fa51cd2749b4eb1da2a49049baed9a13f132ad') throw Error('Original CSS SHA mismatch: '+actual);
+          fs.writeFileSync('assets/style.css',source);
+          console.log('Restored verified original CSS ('+source.length+' bytes)');
+          NODE
+      - name: Commit restored stylesheet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/style.css
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore exact original HerShe V3 stylesheet"
+            git push
+          fi
