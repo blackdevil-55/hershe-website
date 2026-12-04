@@ -88,12 +88,7 @@
    section.innerHTML='<div class="hs-split"><div><span class="eyebrow">MADE SIMPLE</span><h2>'+t[2]+'</h2><p class="lead">A gentle introduction to '+t[0].toLowerCase()+' and questions worth exploring.</p></div><img src="assets/illustrations/'+page+'.svg" alt="Illustration about '+t[0]+'" loading="lazy"></div><div class="hs-points">'+t.slice(3).map((txt,i)=>'<article><span>'+labels[i]+'</span><h3>'+["What to know","What matters","Where to go"][i]+'</h3><p>'+txt+'</p></article>').join("")+'</div><p class="hs-education-note"><strong>Educational content:</strong> Not a medical diagnosis or treatment recommendation. Medical review pending; seek qualified care for concerns.</p>';
    (last||main.lastElementChild).before(section);
  }
- const nav=document.querySelector("header nav");
- if(nav && !nav.querySelector('a[href="stories.html"]')){
-   const a=document.createElement("a");a.href="stories.html";a.textContent="Stories";
-   const anchor=nav.querySelector('a[href="journal.html"]');nav.insertBefore(a,anchor||nav.querySelector("a.button"));
- }
 })();
 
 /* Consistent clear navigation across HerShe pages; original logo remains untouched. */
-(() => { const nav=document.querySelector("header nav"); if(!nav)return; const page=location.pathname.split("/").pop()||"index.html";const items=[["Home","index.html"],["Health Topics","health.html"],["Community","community.html"],["Stories","stories.html"],["Our App","app.html"],["About","about.html"]];nav.innerHTML=items.map(([n,u])=>'<a href="'+u+'"'+(page===u?' aria-current="page"':'')+'>'+n+'</a>').join("")+'<a class="button" href="health.html">Explore Health ↗</a>';})();
+(() => { const nav=document.querySelector("header nav"); if(!nav)return; const page=location.pathname.split("/").pop()||"index.html";const items=[["Home","index.html"],["Health Topics","health.html"],["Community","community.html"],["Our App","app.html"],["About","about.html"]];nav.innerHTML=items.map(([n,u])=>'<a href="'+u+'"'+(page===u?' aria-current="page"':'')+'>'+n+'</a>').join("")+'<a class="button" href="health.html">Explore Health ↗</a>';})();
