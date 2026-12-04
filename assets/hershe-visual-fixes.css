@@ -207,3 +207,69 @@ body.h-home .ix-life-text > span{color:#981f63!important;font-size:13px!importan
  body.h-home .hs-ribbon-group[aria-hidden="true"]{display:none!important;}
  body.h-home .hs-ribbon-link{scroll-snap-align:start;}
 }
+
+
+/* Seamless animated-illustration hero: video is artwork, not a rectangle.
+   Multiply blending makes the pale paper background of the supplied MP4
+   take on HerShe's lavender, without obscuring its embedded questions. */
+body.h-home .h-header,
+body.h-home .h-hero{
+  background:#f8edf8!important;
+}
+body.h-home .h-hero{
+  background:
+    radial-gradient(ellipse 34% 46% at 75% 56%,rgba(255,200,225,.36),transparent 100%),
+    radial-gradient(ellipse 37% 46% at 24% 45%,rgba(225,207,255,.30),transparent 100%),
+    linear-gradient(180deg,#f7edf8 0%,#f8edf8 67%,#f7eaf8 100%)!important;
+}
+body.h-home .h-hero .hs3-video-shell{
+  isolation:isolate!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  margin:0 auto -1px!important;
+}
+body.h-home .h-hero .hs3-video-frame{
+  isolation:auto!important;
+  overflow:visible!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  border:0!important;
+}
+body.h-home .h-hero .hs3-video-frame video,
+body.h-home .h-hero .hs3-video-frame img.hs3-video-poster{
+  mix-blend-mode:multiply!important;
+  background:transparent!important;
+  opacity:1!important;
+  filter:saturate(1.04) contrast(1.015)!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 3%,#000 88%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 3%,#000 88%,transparent 100%)!important;
+}
+body.h-home .h-hero .hs3-video-shell::after{
+  height:11%!important;
+  bottom:0!important;
+  background:linear-gradient(to bottom,transparent,#f7eaf8)!important;
+  opacity:.4!important;
+}
+body.h-home .hs-health-ribbon{
+  background:linear-gradient(180deg,#f7eaf8 0%,#f9f0fb 100%)!important;
+}
+body.h-home .hs3-video-frame::after{display:none!important}
+@media(max-width:680px){
+  body.h-home .h-hero .hs3-video-shell{
+    margin:4px auto -1px!important;
+    overflow:hidden!important;
+  }
+  body.h-home .h-hero .hs3-video-frame{
+    overflow:hidden!important;
+  }
+  body.h-home .h-hero .hs3-video-frame video,
+  body.h-home .h-hero .hs3-video-frame img.hs3-video-poster{
+    mix-blend-mode:multiply!important;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)!important;
+  }
+}
