@@ -273,3 +273,19 @@ body.h-home .hs3-video-frame::after{display:none!important}
     mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)!important;
   }
 }
+
+/* Avoid white rectangular compositing: the blend group and hero use the exact
+   same pastel colour. The animation itself provides all the illustration. */
+body.h-home .h-hero{background:#f8edf8!important}
+body.h-home .h-hero .hs3-video-shell{
+  background:#f8edf8!important;
+  isolation:isolate!important;
+}
+body.h-home .h-hero .hs3-video-frame{
+  isolation:auto!important;
+  background:transparent!important;
+}
+body.h-home .h-hero .hs3-video-frame video,
+body.h-home .h-hero .hs3-video-frame img.hs3-video-poster{
+  mix-blend-mode:multiply!important;
+}
