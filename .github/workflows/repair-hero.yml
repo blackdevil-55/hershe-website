@@ -1,0 +1,39 @@
+name: Repair HerShe original hero asset
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repair-hero.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Restore two corrupted blocks to exact source checksum
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,pathlib
+          file=pathlib.Path('assets/hero-art.webp')
+          data=bytearray(file.read_bytes())
+          assert len(data)==4246, f'Unexpected file size: {len(data)}'
+          patches={13:'RVWz4nRI2Jwav/S1QTrPPrIz4jsbUgU8nNNDEVkOVewRoeKG6KGFZkoG4epk7L1RN31ZMbhPMTbKAVSKyhDmeVknpEwU4PnvXNcztQ4XNjBORjubFBDB40UYeZA6gxQ8rrmApum5YFbgNEVNmcfR2bwj3F3XdJCJKwcRygTXr1fQ5QZA2y1tmPlP0lFmMbVet4EP6traFtrnsvCTqjfodRAUKCagivLdqqHdaT8kAQUCBXS2BOFAtbAVDeTvZqbiIbmjlQMoftA4Q8xlG8Gn7DJ6yTBmApEE+Hu7JEKN7Yu29BUnZQgKnjbeiAppvURL+AD5bybjWg1MLVf9frlsEQ==',14:'FNFYXzdetJVDlp5RHY5rUn8uJ+GaQImRocZuzgdlxPfoEEXGiwdd0CD4NQZk+y+2N/6gFy9GEFb1Fn78pWO1DqwlunnbQH85EyMIqwxJxo6hB23vC1BWfHIW1czph6q32qWO144oN/ivBRTm91Tsqog0vS4IIp+Iw3Ay7MPSEtiupzj4Q68kci+wUQEdRO2gN01w1e+sVl8akJNN7qm+4HSydNlAhSva8EEtlJa2SttP7iPdJSFgFoygagKXwqO7XWHhuuzrJds+NvlhrnyQtU6xCZpJiqnwFX5xTjuoUf/mVyJ5VWwt3DkLzYc1Ecut4gbCh8zeOwpmm6BCtiNxTA=='}
+          for index,payload in patches.items():
+              block=base64.b64decode(payload)
+              assert len(block)==256
+              data[index*256:(index+1)*256]=block
+          digest=hashlib.sha256(data).hexdigest()
+          expected='d19ccd8aa9073ec21b4a19341c53b8a4ef555bf52e768717e3df90b8b1d0523a'
+          if digest!=expected:raise RuntimeError('Hero image SHA mismatch '+digest)
+          file.write_bytes(data)
+          print('PASS: exact original hero artwork restored, SHA256 '+digest)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero-art.webp
+          git commit -m "Repair illustrated hero image from original verified source"
+          git push
