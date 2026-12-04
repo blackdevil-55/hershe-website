@@ -1,0 +1,54 @@
+name: Verify live public HerShe assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-live-pages.yml'
+      - 'index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect public page and compare versioned assets
+        run: |
+          python3 - <<'PY'
+          import urllib.request, time, pathlib, sys, urllib.error
+          root = 'https://blackdevil-55.github.io/hershe-website/'
+          version='20261205-fix3'
+          paths=['index.html','assets/hershe-visual-fixes.css','assets/hero-story.mp4']
+          errors=[]
+          for retry in range(10):
+              errors.clear()
+              for path in paths:
+                  url=root+path+'?check='+version+'-'+str(retry)
+                  req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'HerShe-GitHub-Deployment-Check'})
+                  try:
+                      with urllib.request.urlopen(req,timeout=30) as r:
+                          data=r.read()
+                          print('FETCH',path,'status',r.status,'bytes',len(data),'cache',r.headers.get('Cache-Control'))
+                          if path=='index.html':
+                              text=data.decode('utf-8')
+                              if version not in text: errors.append('Latest build version not present in live homepage')
+                              if 'assets/hero-story.mp4?v='+version not in text: errors.append('Original text-bearing hero video not referenced')
+                              if text.count('<video')!=1: errors.append('Expected exactly one video, found '+str(text.count('<video')))
+                              if 'hs-health-ribbon' not in text: errors.append('Moving health ribbon absent')
+                              if 'hershe-visual-fixes.css?v='+version not in text: errors.append('Fix stylesheet missing from HTML')
+                          elif path.endswith('.css'):
+                              if b'hs-ribbon-constant' not in data or b'ix-life-media' not in data: errors.append('Fix CSS is stale')
+                          elif path.endswith('.mp4'):
+                              if data[4:8]!=b'ftyp' or len(data)<100000: errors.append('Original animation missing/invalid')
+                  except Exception as e:
+                      errors.append(path+': '+str(e))
+              if not errors:
+                  print('PASS: public GitHub Pages contains the latest homepage, original video, ribbon, corrected CSS and only one video')
+                  sys.exit(0)
+              print('Attempt',retry+1,'pending:',errors)
+              time.sleep(12)
+          print('FAIL:',errors)
+          sys.exit(1)
+          PY
