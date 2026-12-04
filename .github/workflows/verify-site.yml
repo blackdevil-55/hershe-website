@@ -2,13 +2,6 @@ name: Verify HerShe website
 on:
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'health.html'
-      - 'pcos.html'
-      - 'assets/hero-art.webp'
-      - 'assets/style.css'
-      - '.github/workflows/verify-site.yml'
   workflow_dispatch:
 permissions:
   contents: read
