@@ -92,3 +92,17 @@
 
 /* Consistent clear navigation across HerShe pages; original logo remains untouched. */
 (() => { const nav=document.querySelector("header nav"); if(!nav)return; const page=location.pathname.split("/").pop()||"index.html";const items=[["Home","index.html"],["Health Topics","health.html"],["Community","community.html"],["Our App","app.html"],["About","about.html"]];nav.innerHTML=items.map(([n,u])=>'<a href="'+u+'"'+(page===u?' aria-current="page"':'')+'>'+n+'</a>').join("")+'<a class="button" href="health.html">Explore Health ↗</a>';})();
+
+/* Accessible motion controls for the homepage illustration. */
+(() => {
+  const hero=document.getElementById("hershe-animated-hero");
+  if(!hero)return;
+  const button=hero.querySelector(".rev-motion-control");
+  if(!button)return;
+  button.addEventListener("click",()=>{
+    const paused=hero.classList.toggle("is-paused");
+    button.setAttribute("aria-pressed",String(paused));
+    button.setAttribute("aria-label",paused?"Play hero animation":"Pause hero animation");
+    button.innerHTML=paused?'▶ <span>Play</span>':'Ⅱ <span>Pause</span>';
+  });
+})();

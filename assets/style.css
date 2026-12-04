@@ -344,3 +344,25 @@ main:not(.rev-site) .cards article .hs-art-thumb,main:not(.rev-site) .hs-split i
 .rev-library-grid b{margin-left:auto;color:#CE457C}
 @media(max-width:900px){.rev-detail-question>.wrap{grid-template-columns:1fr}.rev-detail-points,.rev-library-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.rev-detail-hero{padding-block:62px}.rev-detail-hero h1{font-size:clamp(2.9rem,10.5vw,4.1rem)}.rev-detail-section,.rev-library-group{padding-block:65px}.rev-detail-question{padding-block:60px}.rev-detail-points,.rev-library-grid,.rev-detail-related>div{grid-template-columns:1fr}.rev-detail-points article{min-height:unset}.rev-library-grid a{min-height:80px}}
+
+
+/* HerShe elegant motion hero — same approved brand and existing artwork */
+.rev-hero-motion{isolation:isolate;transform:translateZ(0);background:#FCE3EA}
+.rev-hero-motion>img{position:relative;z-index:1;transform:scale(1.045);transform-origin:50% 45%;animation:hersheKenBurns 14s ease-in-out infinite alternate;will-change:transform}
+.rev-hero-motion .rev-hero-caption{z-index:4}
+.rev-hero-ambient{position:absolute;z-index:2;pointer-events:none;border-radius:50%;filter:blur(17px);mix-blend-mode:screen;opacity:.28}
+.rev-ambient-one{width:37%;height:44%;top:-7%;left:-9%;background:radial-gradient(circle,#fff 10%,#E56895aa 55%,transparent 74%);animation:hersheFloatOne 10s ease-in-out infinite alternate}
+.rev-ambient-two{width:46%;height:37%;bottom:-15%;right:-12%;background:radial-gradient(circle,#FCE3EA 8%,#CE457C55 58%,transparent 75%);animation:hersheFloatTwo 12s ease-in-out infinite alternate}
+.rev-motion-sparkle{position:absolute;z-index:3;pointer-events:none;color:#FFF8FA;text-shadow:0 3px 18px #70204488;font-size:24px;animation:hersheTwinkle 5s ease-in-out infinite}
+.rev-motion-sparkle-one{right:12%;top:11%}
+.rev-motion-sparkle-two{left:13%;bottom:28%;animation-delay:2.2s;font-size:31px}
+.rev-motion-control{position:absolute;right:13px;bottom:13px;z-index:6;display:flex;align-items:center;gap:7px;min-height:36px;border-radius:30px;border:1px solid #ffffff88;background:#351B29d9;backdrop-filter:blur(7px);padding:6px 12px;color:#fff;cursor:pointer;font:700 11px/1.2 system-ui,sans-serif}
+.rev-motion-control:hover{background:#702044}
+.rev-motion-control:focus-visible{outline:3px solid #FFF8FA;outline-offset:3px}
+.rev-hero-motion.is-paused>img,.rev-hero-motion.is-paused .rev-hero-ambient,.rev-hero-motion.is-paused .rev-motion-sparkle{animation-play-state:paused!important;will-change:auto}
+@keyframes hersheKenBurns{0%{transform:scale(1.035) translate3d(-.7%,.2%,0)}100%{transform:scale(1.085) translate3d(1.1%,-.7%,0)}}
+@keyframes hersheFloatOne{0%{transform:translate3d(-7%,3%,0) scale(.96)}100%{transform:translate3d(17%,10%,0) scale(1.2)}}
+@keyframes hersheFloatTwo{0%{transform:translate3d(7%,3%,0) scale(1)}100%{transform:translate3d(-15%,-11%,0) scale(1.2)}}
+@keyframes hersheTwinkle{0%,100%{opacity:.12;transform:scale(.85) rotate(-12deg)}45%{opacity:.85;transform:scale(1.1) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.rev-hero-motion>img,.rev-hero-motion .rev-hero-ambient,.rev-hero-motion .rev-motion-sparkle{animation:none!important;transform:none!important;will-change:auto!important}.rev-motion-control{display:none}}
+@media(max-width:600px){.rev-motion-control{font-size:10px;bottom:9px;right:9px;padding:6px 10px}.rev-motion-control span{display:none}.rev-motion-sparkle{font-size:19px}}
