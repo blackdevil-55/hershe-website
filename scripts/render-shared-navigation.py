@@ -29,6 +29,8 @@ for path in pages:
     s=re.sub(r'<link\b[^>]*href="assets/hershe-shared-nav.css[^"]*"[^>]*>','',s)
     s=re.sub(r'<script\b[^>]*src="assets/hershe-shared-nav.js[^"]*"[^>]*>[\s\S]*?</script>','',s)
     s=s.replace("</head>",f'<link rel="stylesheet" href="assets/hershe-shared-nav.css?v={VERSION}"/><script defer src="assets/hershe-shared-nav.js?v={VERSION}"></script></head>',1)
+    # Version the two scripts rewritten by this renderer on every route.
+    s=re.sub(r'(src="assets/(?:site|immersive)\.js)(?:\?[^"]*)?"',lambda m:m.group(1)+"?v="+VERSION+'"',s)
     assert s.count('class="h-header hs-site-header"')==1 and 'id="wix-site-script"' not in s
     found=re.search(r'<nav class="hs-site-nav"[\s\S]*?</nav>',s).group()
     assert re.findall(r'href="([^"]+)"',found)==[url for url,label in ITEMS]+["community.html"]
