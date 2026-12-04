@@ -61,13 +61,18 @@ jobs:
                   text=text.replace(origin,target)
                   data=text.encode('utf-8')
               dest.write_bytes(data)
-          # Generate standards metadata locally; the temporary host replaces these endpoints.
-          pathlib.Path('assets/site.webmanifest').write_text('{"name":"HerShe - Your Health. Your Journey.","short_name":"HerShe","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#fff8fa","theme_color":"#702044","icons":[{"src":"assets/logo.svg","sizes":"any","type":"image/svg+xml"}]}',encoding='utf-8')
-          pages=sorted(p for p in paths if p.endswith('.html') and p!='404.html')
+          # Generate site-specific metadata within GitHub.
+          import json
+          nl=chr(10)
+          manifest={'name':'HerShe - Your Health. Your Journey.','short_name':'HerShe','start_url':'./index.html','scope':'./','display':'standalone','background_color':'#fff8fa','theme_color':'#702044','icons':[{'src':'assets/logo.svg','sizes':'any','type':'image/svg+xml'}]}
+          pathlib.Path('assets/site.webmanifest').write_text(json.dumps(manifest),encoding='utf-8')
           import xml.sax.saxutils as sx
-          sitemap='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+''.join('<url><loc>'+sx.escape(target+'/'+p)+'</loc></url>\\n' for p in pages)+'</urlset>\\n'
+          pages=sorted(p for p in paths if p.endswith('.html') and p!='404.html')
+          urls=['<url><loc>'+sx.escape(target+'/'+p)+'</loc></url>' for p in pages]
+          sitemap=nl.join(['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',*urls,'</urlset>',''])
           pathlib.Path('sitemap.xml').write_text(sitemap,encoding='utf-8')
-          pathlib.Path('robots.txt').write_text('User-agent: *\\nAllow: /\\nSitemap: '+target+'/sitemap.xml\\n',encoding='utf-8')\n          # Never replace the original approved HerShe logo in the repository.
+          pathlib.Path('robots.txt').write_text(nl.join(['User-agent: *','Allow: /','Sitemap: '+target+'/sitemap.xml','']),encoding='utf-8')
+          # Never replace the original approved HerShe logo in the repository.
           assert pathlib.Path('assets/logo.svg').exists(), 'Original brand logo must remain'
           # GitHub Pages deployment should serve the fully migrated files; remove
           # the older injected version scripts from the migrated template if present.
