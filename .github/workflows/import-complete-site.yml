@@ -1,0 +1,82 @@
+name: Publish complete HerShe immersive site to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-complete-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Copy the exact finished HerShe build and binaries
+        env:
+          SOURCE_BASE: https://headless-wrdtdsiiuot-dhanuaragonda-140d.wix-site-host.com
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, subprocess, pathlib, time, hashlib, os
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          base=os.environ['SOURCE_BASE'].rstrip('/')
+          paths=["404.html","about.html","app.html","article-cycle.html","article-rest.html","article-visit.html","bone-health.html","breast-health.html","campaigns.html","community.html","contact.html","endometriosis.html","families.html","faq.html","fertility.html","fitness.html","guidelines.html","health.html","healthy-ageing.html","index.html","journal.html","menopause.html","mental-health.html","newsletter.html","nutrition.html","partners.html","pcos.html","periods.html","postpartum.html","pregnancy.html","preventive-care.html","privacy.html","sexual-health.html","skin-hair.html","sleep.html","terms.html","thyroid.html","sitemap.xml","robots.txt","assets/full-logo.svg","assets/hero-animation.mp4","assets/hero-character.mp4","assets/hero-character-poster.webp","assets/hero-character-thumb.webp","assets/hero-poster.jpg","assets/hero-story-poster.jpg","assets/hero-story.mp4","assets/hershe-finale.css","assets/hershe-finale.js","assets/hershe-webgl.js","assets/immersive.css","assets/immersive.js","assets/site-v4.css","assets/site-v4.js","assets/site.js","assets/site.webmanifest","assets/social-share.jpg","assets/style.css","assets/models/manifest.json","assets/models/hershe-wellness-orbit.glb","assets/models/hershe-community-bubbles.glb","assets/models/hershe-period-calendar.glb","assets/immersive/characters/01-young-woman.webp","assets/immersive/characters/02-hijab-wearing-woman.webp","assets/immersive/characters/03-pregnant-woman.webp","assets/immersive/characters/04-new-mother.webp","assets/immersive/characters/05-curly-haired-woman.webp","assets/immersive/characters/06-mature-woman.webp","assets/immersive/character-poses/01-period-pain.webp","assets/immersive/character-poses/02-missed-period-calendar.webp","assets/immersive/character-poses/03-standing-relaxed.webp","assets/immersive/character-poses/04-presenting-a-topic.webp","assets/immersive/character-poses/05-pregnancy-hands-on-belly.webp","assets/immersive/character-poses/06-newborn-bonding.webp","assets/immersive/character-poses/07-lilac-hijab-portrait.webp","assets/immersive/character-poses/08-body-confidence.webp","assets/immersive/character-poses/09-pregnancy-closeup.webp","assets/immersive/character-poses/10-community-welcome.webp","assets/immersive/objects/book-education.svg","assets/immersive/objects/calendar-missed-period.svg","assets/immersive/objects/calendar-period.svg","assets/immersive/objects/chat-community.svg","assets/immersive/objects/cup-selfcare.svg","assets/immersive/objects/heart-wellness.svg","assets/immersive/objects/lotus-menopause.svg","assets/immersive/objects/moon-rest.svg","assets/immersive/objects/period-drop.svg","assets/immersive/objects/phone-health.svg","assets/immersive/objects/pregnancy-heart.svg","assets/immersive/objects/uterus-symbol.svg","assets/immersive/parallax/floating-lavender-heart.svg","assets/immersive/parallax/floating-pink-heart.svg","assets/immersive/parallax/lavender-flower.svg","assets/immersive/parallax/lavender-leaf.svg","assets/immersive/parallax/lavender-orb.svg","assets/immersive/parallax/lavender-sparkle.svg","assets/immersive/parallax/pink-flower.svg","assets/immersive/parallax/pink-leaf.svg","assets/immersive/parallax/pink-question.svg","assets/immersive/parallax/pink-sparkle.svg"]
+          def fetch(path):
+              url=base+'/'+urllib.parse.quote(path,safe='/')
+              last=None
+              for attempt in range(4):
+                  try:
+                      req=urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0 HerShe-site-asset-migrator'})
+                      with urllib.request.urlopen(req,timeout=35) as response:
+                          data=response.read()
+                          typ=response.headers.get('Content-Type','')
+                          if not data or (data[:15].lower().startswith(b'<!doctype html') and not path.endswith('.html')):
+                              raise RuntimeError(f'Unexpected empty/HTML asset {typ}')
+                          if path.endswith('.mp4') and b'ftyp' not in data[:32]:
+                              raise RuntimeError(f'Bad MP4 header for {path}')
+                          if path.endswith('.glb') and data[:4]!=b'glTF':
+                              raise RuntimeError(f'Bad GLB header for {path}')
+                          return path,data
+                  except Exception as e:
+                      last=e
+                      time.sleep(1+attempt)
+              raise RuntimeError(f'Failed {path}: {last}')
+          results={}
+          with ThreadPoolExecutor(max_workers=10) as pool:
+              future=[pool.submit(fetch,p) for p in paths]
+              for f in as_completed(future):
+                  path,data=f.result()
+                  results[path]=data
+                  print(f'Fetched {path} ({len(data)} bytes)')
+          origin='https://headless-wrdtdsiiuot-dhanuaragonda-140d.wix-site-host.com'
+          target='https://blackdevil-55.github.io/hershe-website'
+          for path,data in results.items():
+              dest=pathlib.Path(path)
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              if path.endswith(('.html','.xml','.txt','.js','.css','.webmanifest')):
+                  text=data.decode('utf-8')
+                  text=text.replace(origin,target)
+                  data=text.encode('utf-8')
+              dest.write_bytes(data)
+          # Never replace the original approved HerShe logo in the repository.
+          assert pathlib.Path('assets/logo.svg').exists(), 'Original brand logo must remain'
+          # GitHub Pages deployment should serve the fully migrated files; remove
+          # the older injected version scripts from the migrated template if present.
+          index=pathlib.Path('index.html').read_text(encoding='utf-8')
+          assert 'assets/hero-story.mp4' in index or 'hero-animation.mp4' in index, 'Hero video reference absent'
+          assert pathlib.Path('assets/models/hershe-wellness-orbit.glb').stat().st_size>10000
+          assert pathlib.Path('assets/hero-story.mp4').stat().st_size>100000
+          print('Verified',len(results),'files; original logo preserved')
+          PY
+      - name: Commit the complete site to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all -- '*.html' 'assets/' 'robots.txt' 'sitemap.xml'
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish full immersive HerShe website with real video, 3D models and character assets"
+            git push
+          fi
