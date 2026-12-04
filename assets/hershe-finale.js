@@ -19,7 +19,7 @@
   video.setAttribute('playsinline','');
   video.setAttribute('webkit-playsinline','');
   video.preload='auto';
-  const start=()=>{if(!video.isConnected)return;const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{});};
+  const start=()=>{if(!video.isConnected||video.dataset.userPaused==='true')return;const p=video.play();if(p&&typeof p.catch==='function')p.catch(()=>{});};
   video.addEventListener('canplay',start);
   video.addEventListener('loadeddata',start,{once:true});
   video.addEventListener('ended',start);
@@ -29,6 +29,24 @@
   return start;
  }
  const startHero=enableBackgroundLoop(hero);
+ const pauseButton=document.querySelector('.hs-screen-pause');
+ if(hero&&pauseButton){
+  const syncPause=()=>{
+   const stopped=hero.dataset.userPaused==='true';
+   pauseButton.textContent=stopped?'▶':'Ⅱ';
+   pauseButton.setAttribute('aria-label',stopped?'Resume hero animation':'Pause hero animation');
+   pauseButton.setAttribute('aria-pressed',String(stopped));
+  };
+  pauseButton.addEventListener('click',()=>{
+   const stopped=hero.dataset.userPaused==='true';
+   hero.dataset.userPaused=String(!stopped);
+   if(stopped){hero.autoplay=true;startHero?.();}
+   else{hero.autoplay=false;hero.pause();}
+   syncPause();
+  });
+  syncPause();
+ }
+
  if(hero){
   const fallback=()=>{const poster=hero.parentElement.querySelector('.hs3-video-poster');if(poster){hero.hidden=true;poster.hidden=false}};
   hero.addEventListener('error',fallback);
