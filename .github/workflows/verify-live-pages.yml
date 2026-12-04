@@ -6,6 +6,9 @@ on:
       - '.github/workflows/verify-live-pages.yml'
       - 'index.html'
       - 'assets/hershe-screen-hero.css'
+      - 'assets/hershe-shared-nav.css'
+      - 'assets/hershe-shared-nav.js'
+      - 'scripts/render-shared-navigation.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +18,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Render identical release pages locally
+        run: python3 scripts/render-shared-navigation.py
       - name: Check published HTML, CSS and original video
         run: |
           python3 - <<'PY'
@@ -22,9 +27,11 @@ jobs:
           root='https://blackdevil-55.github.io/hershe-website/'
           html=pathlib.Path('index.html').read_text()
           version=re.search(r'name="hershe-build" content="([^"]+)"',html).group(1)
-          paths=['index.html','assets/hershe-screen-hero.css','assets/hershe-finale.js','assets/hero-story.mp4']
+          paths=['index.html','health.html','pcos.html','about.html','app.html','assets/hershe-shared-nav.css','assets/hershe-shared-nav.js','assets/hero-story.mp4']
           assert html.count('<video ')==1
           assert 'hs-screen-hero' in html and 'hs-screen-questions' in html
+          assert 'class="hs-screen-pause"' not in html and 'class="hs-ticker-toggle"' not in html
+          assert 'class="h-header hs-site-header"' in html
           assert 'autoplay muted loop playsinline' in html
           assert 'assets/hero-story.mp4?v='+version in html
           assert 'assets/hershe-screen-hero.css?v='+version in html

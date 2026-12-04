@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Render and validate shared navigation
+        run: python3 scripts/render-shared-navigation.py
       - name: Validate linked pages and illustration
         run: |
           python3 -m pip install pillow -q
