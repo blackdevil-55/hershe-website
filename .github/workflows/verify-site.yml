@@ -41,7 +41,7 @@ jobs:
           assert 'assets/logo.svg' in (root/'index.html').read_text()
           print('PASS: '+str(len(pages))+' HTML routes, no broken internal links, hero artwork '+str(img.size))
           PY
-      - name: Verify health ticker actually moves in Chromium
+      - name: Verify simplified homepage and inner page layouts in Chromium
         run: |
           python3 -m pip install playwright -q
           python3 -m playwright install --with-deps chromium
@@ -53,13 +53,12 @@ jobs:
               for width in (1440,390):
                   page=browser.new_page(viewport={"width":width,"height":900})
                   page.goto("http://127.0.0.1:8765/index.html",wait_until="domcontentloaded")
-                  track=page.locator("#hs-health-ticker .hs-ticker-track")
-                  track.scroll_into_view_if_needed()
-                  first=track.evaluate("(el)=>getComputedStyle(el).transform")
-                  page.wait_for_timeout(1200)
-                  second=track.evaluate("(el)=>getComputedStyle(el).transform")
-                  assert first!=second, (width,first,second)
-                  print("PASS: ticker moves",width,first,second)
+                  assert page.locator("#hs-health-ticker, #health-topics, #hs3-calendar-canvas").count()==0
+                  assert page.locator(".hs-cycle-art img").count()==1
+                  for route in ("app.html","about.html","community.html","journal.html","pcos.html"):
+                      page.goto("http://127.0.0.1:8765/"+route,wait_until="domcontentloaded")
+                      assert page.locator(".pagehero .ix-page-visual").count()==1, route
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), (route,width)
                   page.close()
               browser.close()
           PY

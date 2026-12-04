@@ -1,8 +1,8 @@
 """Render one canonical navigation on every published HerShe page."""
 from pathlib import Path
 import re
-VERSION = "20261205-nav10"
-ITEMS = [("index.html","Home"),("about.html","About"),("health.html","Health Topics"),("app.html","Our App"),("community.html","Community"),("journal.html","Journal"),("faq.html","FAQ")]
+VERSION = "20261205-polish11"
+ITEMS = [("index.html","Home"),("about.html","About"),("app.html","Our App"),("community.html","Community"),("journal.html","Journal"),("faq.html","FAQ")]
 OTHER = {"404.html","contact.html","privacy.html","terms.html","partners.html","newsletter.html","campaigns.html","families.html","guidelines.html"}
 def header(name):
     active = name if name in dict(ITEMS) else "journal.html" if name.startswith("article-") or name=="stories.html" else "" if name in OTHER else "health.html"
@@ -27,7 +27,14 @@ for path in pages:
             s=s.replace("20261205-ticker6",VERSION)
             s=s.replace('id="hs-health-ticker">','id="hs-health-ticker" data-paused="false" data-motion-opt-in="true">')
             s=s.replace("</head>",'<style id="hs-ticker-autoplay">#hs-health-ticker .hs-ticker-track{animation:hsTickerFlow 24s linear infinite!important;animation-play-state:running!important;flex:none!important}#hs-health-ticker[data-paused="true"] .hs-ticker-track{animation-play-state:paused!important}</style></head>',1)
-            assert s.count("<video ")==1 and "hs-ticker-track" in s
+            s=re.sub(r'<section\b[^>]*id="hs-health-ticker"[^>]*>[\s\S]*?</section>', '', s, count=1)
+            s=re.sub(r'<section\b[^>]*id="health-topics"[^>]*>[\s\S]*?</section>', '', s, count=1)
+            s=re.sub(r'<div aria-label="Interactive 3D calendar illustration of health tracking" class="hs3-calendar-art">[\s\S]*?</div>', '<div class="hs3-calendar-art hs-cycle-art"><img src="assets/immersive/character-poses/03-standing-relaxed.webp" alt="Illustrated woman in a relaxed pose" loading="lazy"/></div>', s, count=1)
+            s=s.replace('href="health.html">Explore Health Topics ↗','href="app.html">Discover HerShe ↗').replace('href="health.html">Explore health topics <span','href="journal.html">Explore our Journal <span')
+            s=re.sub(r'<a href="health.html">Health Topics</a>','',s)
+            assert s.count("<video ")==1 and 'id="hs-health-ticker"' not in s and 'id="health-topics"' not in s
+        else:
+            s=re.sub(r'(<main\b[^>]*>)(<aside\b[^>]*class="ix-page-visual[^"]*"[^>]*>[\s\S]*?</aside>)(<section class="pagehero"><div class="wrap">)([\s\S]*?)(</div></section>)',lambda m:m[1]+m[3]+'<div class="hs-inner-copy">'+m[4]+'</div>'+m[2]+m[5],s,count=1)
     s=re.sub(r'<link\b[^>]*href="assets/hershe-shared-nav.css[^"]*"[^>]*>','',s)
     s=re.sub(r'<script\b[^>]*src="assets/hershe-shared-nav.js[^"]*"[^>]*>[\s\S]*?</script>','',s)
     s=s.replace("</head>",f'<link rel="stylesheet" href="assets/hershe-shared-nav.css?v={VERSION}"/><script defer src="assets/hershe-shared-nav.js?v={VERSION}"></script></head>',1)
