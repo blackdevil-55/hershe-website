@@ -51,3 +51,15 @@ body:not(.h-home) .notice{border-radius:14px;background:#f7e9f2;color:#674355}
 .hs-cycle-art:after{display:none}
 .hs-cycle-art>img{display:block;width:min(88%,430px);height:clamp(280px,35vw,470px);object-fit:contain;mix-blend-mode:multiply;filter:none}
 @media(max-width:700px){body:not(.h-home) .pagehero>.wrap{flex-direction:column;align-items:stretch;width:calc(100% - 40px);gap:18px}body:not(.h-home) .pagehero .ix-page-visual{width:100%;max-width:280px;height:220px;flex:auto;align-self:center}body:not(.h-home) .cards{grid-template-columns:1fr}body:not(.h-home) .pagehero h1{font-size:clamp(35px,9vw,48px)!important}.hs-cycle-art>img{height:300px}}
+
+/* One consistent footer, matching the homepage brand lockup. */
+body footer.hs-site-footer{background:#351b29!important;color:#fff!important;padding:52px 0 25px!important}
+body footer.hs-site-footer .wrap{width:min(1180px,calc(100% - 48px));max-width:1180px;padding:0;margin:auto}
+body footer.hs-site-footer .h-footer-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+body footer.hs-site-footer .h-brand{display:flex!important;align-items:center;justify-content:center;width:130px!important;min-width:130px!important;height:110px!important;background:#fff9!important;border-radius:18px!important;padding:6px!important}
+body footer.hs-site-footer .h-brand img{display:block;width:100%!important;height:100%!important;object-fit:contain;filter:none}
+body footer.hs-site-footer p{color:#ebc9d8!important;font-size:12px;line-height:1.7;margin:12px 0 0}
+body footer.hs-site-footer .h-foot-links{display:flex!important;position:static!important;flex-direction:row;flex-wrap:wrap;gap:14px 20px;max-width:590px;justify-content:flex-end;background:none!important;box-shadow:none!important;padding:0!important;border:0}
+body footer.hs-site-footer .h-foot-links a{color:#ffdeec!important;text-decoration:none;font-size:13px}
+body footer.hs-site-footer .h-fine{border-top:1px solid #ffffff28;margin-top:37px;padding-top:15px;font-size:11px;color:#eacbd9}
+@media(max-width:680px){body footer.hs-site-footer .h-footer-grid{flex-direction:column;gap:24px}body footer.hs-site-footer .h-foot-links{justify-content:flex-start;margin:0}}

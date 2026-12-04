@@ -1,7 +1,7 @@
 """Render one canonical navigation on every published HerShe page."""
 from pathlib import Path
 import re
-VERSION = "20261205-polish12"
+VERSION = "20261205-polish13"
 ITEMS = [("index.html","Home"),("about.html","About"),("app.html","Our App"),("community.html","Community")]
 OTHER = {"404.html","contact.html","privacy.html","terms.html","partners.html","newsletter.html","campaigns.html","families.html","guidelines.html"}
 def header(name):
@@ -11,6 +11,8 @@ def header(name):
         current = (' aria-current="page"' if name==url else ' aria-current="location"') if url==active else ""
         links.append(f'<a href="{url}"{current}>{label}</a>')
     return '<header class="h-header hs-site-header"><div class="hs-site-nav-inner"><a class="hs-site-brand" href="index.html" aria-label="HerShe home"><img src="assets/full-logo.svg" alt="HerShe — Your Health. Your Journey." width="150" height="70"/></a><button class="hs-site-menu" type="button" aria-controls="hs-site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav class="hs-site-nav" id="hs-site-navigation" aria-label="Main navigation">'+''.join(links)+'<a class="hs-site-join" href="community.html">Join HerShe <span aria-hidden="true">↗</span></a></nav></div></header>'
+def footer():
+    return """<footer class="h-footer hs-site-footer"><div class="wrap"><div class="h-footer-grid"><div><a class="h-brand" href="index.html"><img alt="HerShe — Your Health. Your Journey." src="assets/full-logo.svg"/></a><p>Women's health through every chapter.<br/>Education, community and a future app.</p></div><nav aria-label="Footer" class="h-foot-links"><a href="about.html">About</a><a href="community.html">Community</a><a href="app.html">Our App</a><a href="journal.html">Journal</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="guidelines.html">Community Guidelines</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="partners.html">Partnerships</a><a href="newsletter.html">Newsletter</a><a href="families.html">For families</a></nav></div><div class="h-fine">© 2026 HerShe · Your Health. Your Journey. · Educational information, not medical diagnosis or treatment.</div></div></footer>"""
 pages = sorted(Path(".").glob("*.html"))
 for path in pages:
     s=path.read_text(encoding="utf-8")
@@ -43,6 +45,8 @@ for path in pages:
     assert s.count('class="h-header hs-site-header"')==1 and 'id="wix-site-script"' not in s
     found=re.search(r'<nav class="hs-site-nav"[\s\S]*?</nav>',s).group()
     assert re.findall(r'href="([^"]+)"',found)==[url for url,label in ITEMS]+["community.html"]
+    s,n=re.subn(r'<footer\b[\s\S]*?</footer>',lambda _:footer(),s,count=1,flags=re.I)
+    assert n==1 and s.count('class="h-footer hs-site-footer"')==1, path
     path.write_text(s,encoding="utf-8")
 site=Path("assets/site.js")
 s=site.read_text()
