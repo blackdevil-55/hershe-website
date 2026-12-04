@@ -11,20 +11,31 @@
   matchMedia('(min-width:1081px)').addEventListener?.('change',()=>set(false));
  }
  const pref=matchMedia('(prefers-reduced-motion: reduce)'),video=document.getElementById('hs3-hero-video'),ticker=document.getElementById('hs-health-ticker');
- let paused=pref.matches;
+ let paused=pref.matches, heroPaused=false;
+ function startHero(){
+  if(!video||heroPaused||document.hidden)return;
+  video.defaultMuted=true;video.muted=true;video.volume=0;video.loop=true;video.playsInline=true;video.autoplay=true;
+  video.dataset.userPaused='false';video.play().catch(()=>{});
+ }
+ if(video){
+  for(const event of ['loadedmetadata','loadeddata','canplay','ended'])video.addEventListener(event,startHero);
+  document.addEventListener('visibilitychange',startHero);
+  for(const event of ['pointerdown','touchend','keydown'])document.addEventListener(event,startHero,{passive:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))startHero()}).observe(video);
+ }
  const control=document.createElement('button');control.type='button';control.className='hs-footer-motion';
  const footer=document.querySelector('footer');
  if(footer&&(video||ticker||document.querySelector('.ix-float,.ix-float-slow'))){footer.append(control);}
  function sync(){
   document.documentElement.classList.toggle('ix-paused',paused);
   if(ticker){ticker.dataset.paused=String(paused);ticker.dataset.motionOptIn=String(!paused);}
-  if(video){video.dataset.userPaused=String(paused);video.muted=true;video.loop=true;video.playsInline=true;video.autoplay=!paused;if(paused)video.pause();else video.play().catch(()=>{});}
+  if(video){video.dataset.userPaused=String(heroPaused);video.autoplay=!heroPaused;if(heroPaused)video.pause();else startHero();}
   document.dispatchEvent(new CustomEvent('hershe:motion',{detail:{paused}}));
   control.textContent=paused?'Enable animations':'Reduce animations';control.setAttribute('aria-pressed',String(paused));
  }
- control.addEventListener('click',()=>{paused=!paused;sync()});
+ control.addEventListener('click',()=>{paused=video?!heroPaused:!paused;heroPaused=paused;sync()});
  pref.addEventListener?.('change',e=>{paused=e.matches;sync()});
  if(ticker){ticker.addEventListener('focusin',e=>{if(e.target.matches('a:focus-visible'))ticker.dataset.paused='true'});ticker.addEventListener('focusout',e=>{if(!ticker.contains(e.relatedTarget))ticker.dataset.paused=String(paused)})}
  sync();
- addEventListener('pageshow',()=>{if(video&&!paused)video.play().catch(()=>{})});
+ addEventListener('pageshow',()=>{startHero()});
 })();
