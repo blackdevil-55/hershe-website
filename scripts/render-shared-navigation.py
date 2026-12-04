@@ -1,7 +1,7 @@
 """Render one canonical navigation on every published HerShe page."""
 from pathlib import Path
 import re
-VERSION = "20261205-nav9"
+VERSION = "20261205-nav10"
 ITEMS = [("index.html","Home"),("about.html","About"),("health.html","Health Topics"),("app.html","Our App"),("community.html","Community"),("journal.html","Journal"),("faq.html","FAQ")]
 OTHER = {"404.html","contact.html","privacy.html","terms.html","partners.html","newsletter.html","campaigns.html","families.html","guidelines.html"}
 def header(name):
@@ -25,6 +25,8 @@ for path in pages:
             s=re.sub(r'<button\b[^>]*class="hs-ticker-toggle"[^>]*>[\s\S]*?</button>','',s)
             s=re.sub(r'<script id="hershe-ticker-js">[\s\S]*?</script>','',s)
             s=s.replace("20261205-ticker6",VERSION)
+            s=s.replace('id="hs-health-ticker">','id="hs-health-ticker" data-paused="false" data-motion-opt-in="true">')
+            s=s.replace("</head>",'<style id="hs-ticker-autoplay">#hs-health-ticker .hs-ticker-track{animation:hsTickerFlow 24s linear infinite!important;animation-play-state:running!important;flex:none!important}#hs-health-ticker[data-paused="true"] .hs-ticker-track{animation-play-state:paused!important}</style></head>',1)
             assert s.count("<video ")==1 and "hs-ticker-track" in s
     s=re.sub(r'<link\b[^>]*href="assets/hershe-shared-nav.css[^"]*"[^>]*>','',s)
     s=re.sub(r'<script\b[^>]*src="assets/hershe-shared-nav.js[^"]*"[^>]*>[\s\S]*?</script>','',s)
