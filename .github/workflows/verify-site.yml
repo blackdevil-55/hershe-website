@@ -1,0 +1,48 @@
+name: Verify HerShe website
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'health.html'
+      - 'pcos.html'
+      - 'assets/hero-art.webp'
+      - 'assets/style.css'
+      - '.github/workflows/verify-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate linked pages and illustration
+        run: |
+          python3 -m pip install pillow -q
+          python3 - <<'PY'
+          import pathlib, re
+          from html.parser import HTMLParser
+          from PIL import Image
+          root=pathlib.Path('.')
+          pages=list(root.glob('*.html'))
+          class LinkParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='a' and a.get('href'): self.links.append(a['href'])
+          missing=[]
+          for p in pages:
+              parser=LinkParser();parser.feed(p.read_text())
+              for href in parser.links:
+                  if href.startswith(('#','http:','https:','mailto:','tel:','javascript:')): continue
+                  dest=href.split('#')[0].split('?')[0]
+                  if dest and not (root/dest).exists(): missing.append((str(p),dest))
+          if missing: raise SystemExit('Broken internal links: '+str(missing[:30]))
+          img=Image.open('assets/hero-art.webp');img.load()
+          assert img.width>=300 and img.height>=200
+          assert 'assets/logo.svg' in (root/'index.html').read_text()
+          print('PASS: '+str(len(pages))+' HTML routes, no broken internal links, hero artwork '+str(img.size))
+          PY
