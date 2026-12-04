@@ -6,6 +6,8 @@ on:
       - '.github/workflows/apply-v4.yml'
       - 'assets/hershe-v4.css'
       - 'assets/hershe-v4.js'
+      - 'assets/hershe-live-3d.css'
+      - 'assets/hershe-live-3d.js'
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,6 +28,10 @@ jobs:
                   html=html.replace('</head>', '<link rel="stylesheet" href="assets/hershe-v4.css"></head>')
               if 'assets/hershe-v4.js' not in html:
                   html=html.replace('</body>', '<script defer src="assets/hershe-v4.js"></script></body>')
+              if 'assets/hershe-live-3d.css' not in html:
+                  html=html.replace('</head>', '<link rel="stylesheet" href="assets/hershe-live-3d.css"></head>')
+              if 'assets/hershe-live-3d.js' not in html:
+                  html=html.replace('</body>', '<script defer src="assets/hershe-live-3d.js"></script></body>')
               f.write_text(html,encoding='utf-8')
           PY
       - name: Commit changes
