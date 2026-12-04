@@ -1,0 +1,209 @@
+/*
+ * HerShe visual corrections — 2026-12-05.
+ * Original animation with embedded questions, one video only.
+ * The overrides below intentionally correct only the reported display issues.
+ */
+
+/* Let every word in the original animated illustration remain readable.
+   Keep a gentle bottom fade, not a poster/card or strong vignette. */
+body.h-home .h-hero {
+  background:linear-gradient(180deg,#f5e6f6 0%,#f7eaf8 90%,#f6e9f8 100%)!important;
+}
+body.h-home .h-hero .hs3-video-shell {
+  margin:12px auto 0!important;
+  overflow:hidden!important;
+}
+body.h-home .h-hero .hs3-video-frame,
+body.h-home .h-hero .hs3-video-frame video {
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+body.h-home .h-hero .hs3-video-frame video,
+body.h-home .h-hero .hs3-video-frame .hs3-video-poster {
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%)!important;
+}
+body.h-home .h-hero .hs3-video-shell::after {
+  height:8%!important;
+  background:linear-gradient(180deg,transparent,#f6e9f8)!important;
+}
+
+/* The health-topic ribbon MOVES even with a pointer over it.
+   Moving track is two equal-width copies to form a seamless continuous loop. */
+body.h-home .hs-health-ribbon {
+  overflow:hidden!important;
+  background:linear-gradient(180deg,#f6e9f8,#f9f0fb)!important;
+  padding:19px 0 23px!important;
+}
+body.h-home .hs-ribbon-track {
+  width:max-content!important;
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  will-change:transform;
+  animation:hs-ribbon-constant 26s linear infinite!important;
+  animation-play-state:running!important;
+}
+body.h-home .hs-ribbon-group {
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+body.h-home .hs-health-ribbon:hover .hs-ribbon-track,
+body.h-home .hs-health-ribbon:focus-within .hs-ribbon-track {
+  animation-play-state:running!important;
+}
+@keyframes hs-ribbon-constant {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(-50%,0,0); }
+}
+body.h-home .hs-ribbon-link {
+  background:#fffbff!important;
+  color:#691b4b!important;
+  border:1px solid #dfb5ce!important;
+  box-shadow:0 5px 17px rgba(112,32,68,.10)!important;
+  font-weight:800!important;
+}
+body.h-home .hs-ribbon-link span{color:#b52572!important;}
+
+/* Preserve readable contrast when interaction colours change.
+   Cards get a soft hover treatment; interactive BUTTONS pop more strongly. */
+body.h-home :is(.h-btn,.h-nav-cta,.hs-ribbon-link,.ix-text-link,.hs3-orbit-actions button,.ix-path-actions a):where(:hover,:focus-visible) {
+  color:#fff!important;
+  background:#b31f70!important;
+  border-color:#b31f70!important;
+  box-shadow:0 13px 28px #9d246044,0 0 0 4px #f52f8220!important;
+  transform:translateY(-3px) scale(1.035)!important;
+}
+body.h-home :is(.h-btn,.h-nav-cta,.hs-ribbon-link,.ix-text-link,.hs3-orbit-actions button,.ix-path-actions a):where(:hover,:focus-visible) span{
+  color:inherit!important;
+}
+body.h-home :is(.h-btn,.h-nav-cta,.hs-ribbon-link,.ix-text-link,.hs3-orbit-actions button,.ix-path-actions a):active {
+  background:#7c329a!important;
+  border-color:#7c329a!important;
+  color:#fff!important;
+  transform:scale(.98)!important;
+}
+body.h-home .h-topic-card:hover,
+body.h-home .ix-life-card:hover {
+  background:#fff0f8!important;
+  border-color:#db9fbf!important;
+  box-shadow:0 17px 38px #70204422!important;
+  transform:translateY(-4px)!important;
+  color:#702044!important;
+}
+body.h-home .h-topic-card:hover :is(h3,p,b,.h-symbol),
+body.h-home .ix-life-card:hover :is(h3,small,span){
+  color:#702044!important;
+}
+body.h-home :is(.h-topic-card,.ix-life-card) :is(h3,p,b,small,span){
+  opacity:1!important;
+}
+body.h-home .hs3-orbit-actions .h-btn-soft,
+body.h-home .ix-path-actions .h-btn-soft {
+  color:#702044!important;
+  border-color:#a75a8f!important;
+  background:#fffafd!important;
+}
+body.h-home .hs3-orbit-actions .h-btn-soft:hover,
+body.h-home .ix-path-actions .h-btn-soft:hover{
+  color:#fff!important;
+  background:#b31f70!important;
+}
+body.h-home a:focus-visible,
+body.h-home button:focus-visible{
+  outline:3px solid #b31f70!important;
+  outline-offset:4px!important;
+}
+
+/* These illustrations contain full-length figures and should never be cropped.
+   Increase picture area and fit the complete transparent asset inside it. */
+body.h-home .ix-life-grid {
+  align-items:stretch;
+}
+body.h-home .ix-life-card {
+  overflow:hidden!important;
+}
+body.h-home .ix-life-media {
+  position:relative!important;
+  height:clamp(285px,27vw,355px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  padding:14px 15px 0!important;
+}
+body.h-home .ix-life-media > img:first-child{
+  position:relative!important;
+  display:block!important;
+  flex:0 1 auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+  filter:drop-shadow(0 10px 15px #7b32621c);
+}
+body.h-home .ix-life-card:hover .ix-life-media > img:first-child{
+  transform:scale(1.015)!important;
+}
+body.h-home .ix-life-media > img.ix-tiny-float {
+  position:absolute!important;
+  width:32px!important;
+  height:32px!important;
+  z-index:3!important;
+}
+body.h-home .ix-life-text{
+  background:#fffdfd!important;
+  padding:22px 23px 25px!important;
+}
+body.h-home .ix-life-text small{color:#8a3262!important;font-size:10px!important;letter-spacing:.1em!important;}
+body.h-home .ix-life-text h3{color:#702044!important;font-size:clamp(21px,2.1vw,27px)!important;}
+body.h-home .ix-life-text > span{color:#981f63!important;font-size:13px!important;}
+
+/* Maintain full characters in 2-column tablet and mobile cards. */
+@media(max-width:930px){
+ body.h-home .ix-life-media{height:clamp(255px,39vw,330px)!important;}
+}
+@media(max-width:680px){
+ body.h-home .h-hero .hs3-video-shell{margin:8px auto 0!important;}
+ body.h-home .h-hero .hs3-video-frame video,
+ body.h-home .h-hero .hs3-video-frame .hs3-video-poster{
+  object-fit:contain!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%)!important;
+ }
+ body.h-home .hs-health-ribbon{padding:12px 0 16px!important;}
+ body.h-home .hs-ribbon-track{animation-duration:20s!important;}
+ body.h-home .ix-life-media{height:clamp(205px,53vw,295px)!important;padding:10px 7px 0!important;}
+ body.h-home .ix-life-text{padding:15px 14px 19px!important;}
+ body.h-home .ix-life-text h3{font-size:20px!important;}
+ body.h-home .ix-life-text small{font-size:9px!important;}
+}
+@media(max-width:390px){
+ body.h-home .ix-life-media{height:210px!important;}
+ body.h-home .ix-life-text h3{font-size:18px!important;}
+}
+
+/* Accessible option for people who request reduced motion: a swipeable strip
+   instead of automatically sliding content. All video playback remains muted. */
+@media(prefers-reduced-motion:reduce){
+ body.h-home .hs-ribbon-track{
+  width:100%!important;
+  overflow-x:auto!important;
+  scroll-snap-type:x proximity;
+  animation:none!important;
+  will-change:auto;
+ }
+ body.h-home .hs-ribbon-group[aria-hidden="true"]{display:none!important;}
+ body.h-home .hs-ribbon-link{scroll-snap-align:start;}
+}
