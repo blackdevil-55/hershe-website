@@ -1,0 +1,104 @@
+/* HerShe seamless flow refinement — inspired by the pacing, not the assets, of PCOSPal. */
+:root{
+ --hs-flow-lavender:#f2e6f8;
+ --hs-flow-pink:#f9eaf3;
+ --hs-flow-paper:#fff9fc;
+ --hs-flow-plum:#702044;
+}
+body.h-home{background:var(--hs-flow-paper);}
+body.h-home .h-header{
+ background:var(--hs-flow-lavender)!important;
+ padding-bottom:0!important;
+}
+body.h-home .h-hero{
+ background:linear-gradient(115deg,var(--hs-flow-lavender),#f5e4f6 46%,#f9e4f0)!important;
+}
+body.h-home .h-hero>.wrap::before{
+ background:linear-gradient(90deg,#f2e6f8 0%,#f2e6f8ef 17%,#f2e6f8d9 32%,#f2e6f887 45%,transparent 67%)!important;
+}
+body.h-home .h-hero .h-topics{
+ background:#f8edf8f2!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
+body.h-home .hs3-orbit-section{
+ background:linear-gradient(180deg,#f8edf8 0%,#fbf2fa 64%,#fff9fc 100%)!important;
+ border:0!important;
+ padding-top:clamp(65px,8vw,115px)!important;
+}
+body.h-home .ix-story{
+ background:linear-gradient(180deg,#fff9fc 0%,#fff6fa 100%)!important;
+}
+body.h-home .hs3-calendar-section{
+ background:linear-gradient(180deg,#fff6fa 0%,#f8eef9 70%,#f6edfa 100%)!important;
+}
+body.h-home .hs3-cinema{
+ background:linear-gradient(180deg,#f6edfa 0%,#f9f0fa 70%,#fff9fc 100%)!important;
+}
+body.h-home .ix-life-stages,
+body.h-home .ix-path,
+body.h-home .ix-objects,
+body.h-home .h-color-section{
+ background-color:#fff9fc!important;
+}
+body.h-home .ix-life-stages{
+ background:linear-gradient(180deg,#fff9fc,#fff5fa)!important;
+}
+body.h-home .ix-path{
+ background:linear-gradient(180deg,#fff5fa,#f6edf9)!important;
+}
+body.h-home .ix-objects{
+ background:linear-gradient(180deg,#f6edf9,#fff9fc)!important;
+}
+/* Subtle chapter transitions instead of stacked, bordered blocks. */
+body.h-home :is(.hs3-orbit-section,.ix-story,.hs3-calendar-section,.hs3-cinema,.ix-life-stages,.ix-path,.ix-objects){
+ border-top:0!important;
+ border-bottom:0!important;
+ outline:0!important;
+}
+body.h-home :is(.ix-story-card,.ix-life-card,.h-topic-card){
+ box-shadow:0 14px 35px rgba(112,32,68,.065)!important;
+ border-color:rgba(136,70,111,.09)!important;
+ transition:transform .25s ease,box-shadow .25s ease!important;
+}
+@media(hover:hover){
+ body.h-home :is(.ix-story-card,.ix-life-card,.h-topic-card):hover{
+  box-shadow:0 20px 46px rgba(112,32,68,.1)!important;
+  transform:translateY(-3px);
+ }
+}
+body.h-home :is(.hs3-orbit-copy,.hs3-calendar-copy,.hs3-cinema-copy,.ix-section-intro) p{
+ color:#725269;
+}
+body.h-home :is(.hs3-orbit-copy,.hs3-calendar-copy,.hs3-cinema-copy,.ix-section-intro) h2{
+ color:var(--hs-flow-plum)!important;
+}
+body.h-home .h-hero .hs3-video-frame video{
+ /* Give the illustrative animation a watercolor-like edge, without reducing sharpness in the center. */
+ -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 9%,#000 94%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 88%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-image:radial-gradient(ellipse 77% 66% at 62% 51%,#000 69%,transparent 100%);
+}
+body.h-home .h-hero .hs3-video-frame .hs3-video-poster{
+ mask-image:radial-gradient(ellipse 77% 66% at 62% 51%,#000 69%,transparent 100%);
+}
+@media(max-width:930px){
+ body.h-home .h-hero>.wrap::before{
+  background:linear-gradient(90deg,#f2e6f8 0%,#f2e6f8eb 35%,#f2e6f88a 58%,transparent 83%)!important;
+ }
+}
+@media(max-width:680px){
+ body.h-home .h-hero{
+  background:linear-gradient(180deg,#f2e6f8 0%,#f6eaf6 80%,#f8edf8 100%)!important;
+ }
+ body.h-home .h-hero .hs3-video-frame video,
+ body.h-home .h-hero .hs3-video-frame .hs3-video-poster{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%)!important;
+ }
+ body.h-home .h-hero .h-topics{background:#f8edf8!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.h-home :is(.ix-story-card,.ix-life-card,.h-topic-card){transition:none!important}
+}
