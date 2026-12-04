@@ -11,15 +11,18 @@
   matchMedia('(min-width:1081px)').addEventListener?.('change',()=>set(false));
  }
  const pref=matchMedia('(prefers-reduced-motion: reduce)'),video=document.getElementById('hs3-hero-video'),ticker=document.getElementById('hs-health-ticker');
- let paused=pref.matches, heroPaused=false;
+ let paused=false, heroPaused=false;
  function startHero(){
   if(!video||heroPaused||document.hidden)return;
   video.defaultMuted=true;video.muted=true;video.volume=0;video.loop=true;video.playsInline=true;video.autoplay=true;
-  video.dataset.userPaused='false';video.play().catch(()=>{});
+  video.dataset.userPaused='false';video.hidden=false;video.play().catch(()=>{});
  }
  if(video){
-  for(const event of ['loadedmetadata','loadeddata','canplay','ended'])video.addEventListener(event,startHero);
+  for(const event of ['loadedmetadata','loadeddata','canplay','ended','pause','stalled'])video.addEventListener(event,startHero);
   document.addEventListener('visibilitychange',startHero);
+  video.addEventListener('playing',()=>{video.hidden=false;const poster=video.parentElement.querySelector('.hs3-video-poster');if(poster)poster.hidden=true;});
+  const retry=setInterval(()=>{if(!heroPaused&&video.paused)startHero()},1500);
+  window.addEventListener('pagehide',()=>clearInterval(retry),{once:true});
   for(const event of ['pointerdown','touchend','keydown'])document.addEventListener(event,startHero,{passive:true});
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))startHero()}).observe(video);
  }
@@ -34,7 +37,7 @@
   control.textContent=paused?'Enable animations':'Reduce animations';control.setAttribute('aria-pressed',String(paused));
  }
  control.addEventListener('click',()=>{paused=video?!heroPaused:!paused;heroPaused=paused;sync()});
- pref.addEventListener?.('change',e=>{paused=e.matches;sync()});
+ pref.addEventListener?.('change',e=>{if(e.matches){paused=true;heroPaused=true;sync()}else{paused=false;heroPaused=false;sync()}});
  if(ticker){ticker.addEventListener('focusin',e=>{if(e.target.matches('a:focus-visible'))ticker.dataset.paused='true'});ticker.addEventListener('focusout',e=>{if(!ticker.contains(e.relatedTarget))ticker.dataset.paused=String(paused)})}
  sync();
  addEventListener('pageshow',()=>{startHero()});
