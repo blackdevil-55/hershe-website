@@ -1,0 +1,27 @@
+name: Diagnose uploaded hero artwork
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/diagnose-hero.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare image chunks with original image checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          b=open('assets/hero-art.webp','rb').read()
+          expected='fec4af8021b1,e891eee1a360,b5cbc61fd30d,e66663f20d55,ee493f5b2227,02f756df35a8,8b94eb83a61c,9e3ee99ec0c1,2fd5193b3102,7531d23a3a78,6aa3513eac11,0d5c0760bfd3,ffcaeb2d314c,eb0576987bd0,66f1e2093824,89308b80c74c,4208594a399d'.split(',')
+          print('image bytes',len(b))
+          for i in range(max(len(expected),(len(b)+255)//256)):
+            actual=hashlib.sha256(b[i*256:(i+1)*256]).hexdigest()[:12]
+            good=expected[i] if i<len(expected) else '?'
+            if actual!=good:print('MISMATCH',i,'offset',i*256,'actual',actual,'expected',good)
+          print('sha256',hashlib.sha256(b).hexdigest())
+          PY
