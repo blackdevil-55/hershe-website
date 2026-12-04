@@ -1,0 +1,45 @@
+
+/* HerShe live immersive native WebGL layer — does not replace the original brand assets. */
+:root{--hs5-plum:#702044;--hs5-berry:#870c52;--hs5-pink:#f52f82;--hs5-lilac:#eee0ff}
+.hs5-progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#b11c70,#fa4294,#aa7fdf);transform-origin:left;transform:scaleX(0);z-index:1000;pointer-events:none}
+.hs5-top{position:fixed;bottom:76px;right:22px;width:39px;height:39px;display:grid;place-items:center;color:#fff!important;background:#870c52;border-radius:50%;font-size:23px;text-decoration:none!important;opacity:0;pointer-events:none;transform:translateY(9px);transition:opacity .2s,transform .2s;z-index:80;box-shadow:0 8px 22px #70204435}
+.hs5-top.hs5-visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.hs5-motion{position:fixed;bottom:24px;right:20px;z-index:90;padding:10px 15px;border:1px solid #fae4f1;border-radius:100px;font:700 11px/1.2 "DM Sans",system-ui,sans-serif;background:#fff;color:#702044;box-shadow:0 5px 24px #70204424;cursor:pointer}
+.hs5-dialog{max-width:min(460px,calc(100vw - 32px));border:1px solid #f5d7e7;padding:0;border-radius:25px;background:#fffafc;box-shadow:0 30px 110px #3b0a28aa;color:#351b29}
+.hs5-dialog::backdrop{background:#351b2999;backdrop-filter:blur(5px)}
+.hs5-modal{position:relative;padding:40px 34px 34px}
+.hs5-modal h2{font:500 34px/1.15 "DM Serif Display",Georgia,serif;color:#870c52;margin:0 35px 17px 0}
+.hs5-modal p{font:400 15px/1.7 "DM Sans",system-ui,sans-serif;color:#624451}
+.hs5-close{position:absolute;right:15px;top:15px;border:1px solid #efd9e3;background:#fff;border-radius:50%;width:35px;height:35px;cursor:pointer;font-size:25px;color:#702044}
+.hs5-modal-link{display:inline-flex;margin-top:14px;padding:12px 23px;border-radius:99px;color:white!important;text-decoration:none!important;background:#870c52;font:700 13px "DM Sans",sans-serif}
+.hs5-story{position:relative;overflow:hidden;background:radial-gradient(circle at 71% 35%,#ffe0ee 0%,transparent 44%),linear-gradient(113deg,#f2e5ff,#fff5fb 52%,#fce5f0);padding:90px 0 75px;border-bottom:1px solid #efd6e6}
+.hs5-period{position:relative;overflow:hidden;background:#fff9fc;padding:75px 0;border-bottom:1px solid #efd6e6}
+.hs5-wrap{width:min(1160px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:.96fr 1.04fr;gap:65px;align-items:center;position:relative}
+.hs5-period-inner{grid-template-columns:1fr 1fr}
+.hs5-copy{position:relative;z-index:1}
+.hs5-kicker{display:block;color:#e52d86;letter-spacing:.16em;text-transform:uppercase;font:800 11px "DM Sans",sans-serif;margin-bottom:18px}
+.hs5-copy h2{font:500 clamp(40px,4.6vw,66px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.045em;color:#870c52;margin:0}
+.hs5-copy h2 em{font-style:normal;color:#f52f82}
+.hs5-copy p{font:400 16px/1.75 "DM Sans",system-ui,sans-serif;color:#6f5060;max-width:490px;margin:22px 0}
+.hs5-mini-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hs5-mini-actions a,.hs5-mini-actions button,.hs5-outline-button{font:800 12px "DM Sans",sans-serif;border-radius:99px;cursor:pointer;padding:13px 20px}
+.hs5-mini-actions a{background:#870c52;color:white!important;text-decoration:none!important}
+.hs5-mini-actions button,.hs5-outline-button{background:white;color:#870c52;border:1.5px solid #870c52}
+.hs5-art{position:relative;height:370px;isolation:isolate;--hs5-tiltx:0deg;--hs5-tilty:0deg;transform:perspective(950px) rotateX(var(--hs5-tiltx)) rotateY(var(--hs5-tilty));transition:transform .22s ease-out}
+.hs5-art:before{content:"";position:absolute;inset:9% 15%;border-radius:50%;background:radial-gradient(circle,#fff7fc 0%,#ffdee9 38%,#dac5fb 68%,transparent 71%);filter:blur(12px);z-index:-1}
+.hs5-art canvas{display:block;width:100%;height:100%;position:relative;z-index:2}
+.hs5-fallback{display:none;position:absolute;inset:0;place-items:center;font-size:240px;color:#cc82bb;text-shadow:8px 8px 0 #a863d84a,0 15px 40px #870c5240;line-height:1}
+.hs5-gl-fallback .hs5-fallback{display:grid}
+.hs5-gl-fallback canvas{display:none}
+.hs5-calendar-fallback{font-size:200px}
+.hs5-orb{position:absolute;font-size:30px;font-weight:700;z-index:1;color:#ff7aa9;left:14%;top:22%;pointer-events:none;filter:drop-shadow(0 8px 12px #cb83aa55)}
+.hs5-orb-b{left:auto;right:8%;top:auto;bottom:25%;color:#a983d6}
+.hs5-small{font-size:12px!important}
+.hs5-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.hs5-reveal.hs5-inview{opacity:1;transform:translateY(0)}
+.hs5-reduced .hs5-reveal{opacity:1;transform:none;transition:none}
+.hs5-reduced .hs5-orb{animation:none}
+.hs5-art:hover{will-change:transform}
+@media(max-width:850px){.hs5-wrap{grid-template-columns:1fr;gap:22px}.hs5-story{padding:60px 0 44px}.hs5-period{padding:55px 0}.hs5-art{height:320px}.hs5-period-inner .hs5-art{order:2}.hs5-period-inner .hs5-copy{order:1}}
+@media(max-width:520px){.hs5-copy h2{font-size:40px}.hs5-copy p{font-size:14px}.hs5-art{height:280px}.hs5-mini-actions a,.hs5-mini-actions button,.hs5-outline-button{padding:12px 15px}.hs5-motion{bottom:15px;right:11px;font-size:10px}.hs5-modal{padding:37px 22px 25px}.hs5-top{right:15px;bottom:68px}}
+@media(prefers-reduced-motion:reduce){.hs5-reveal{opacity:1;transform:none;transition:none}.hs5-art{transform:none!important;transition:none!important}.hs5-top{transition:none}}
