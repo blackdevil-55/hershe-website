@@ -1,0 +1,39 @@
+name: Apply HerShe visual system to every page
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/hershe-experience.css'
+      - 'assets/hershe-experience.js'
+      - '.github/workflows/apply-experience.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Apply consistent visual layer without altering logo or page routes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path('.').glob('*.html'):
+              text=p.read_text()
+              if 'assets/hershe-experience.css' not in text:
+                  text=text.replace('</head>', '<link rel="stylesheet" href="assets/hershe-experience.css"></head>')
+              if 'assets/hershe-experience.js' not in text:
+                  text=text.replace('</body>', '<script defer src="assets/hershe-experience.js"></script></body>')
+              p.write_text(text)
+          PY
+      - name: Commit updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply unified HerShe visual design across all pages"
+            git push
+          fi
