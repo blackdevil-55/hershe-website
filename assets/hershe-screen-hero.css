@@ -55,3 +55,21 @@ body.h-home .hs-health-ribbon .hs-ribbon-group{flex-shrink:0!important;min-width
  body.h-home .hs-health-ribbon .hs-ribbon-group[aria-hidden="true"]{display:none!important}
  body.h-home .hs-health-ribbon .hs-ribbon-group{min-width:0}
 }
+
+/* Desktop cinematic composition: the headline uses the blank top margin in
+   the original animation, not a separate block. Keep all four questions safe. */
+body.h-home .h-header .h-nav .h-nav-cta{background:#870c52!important;color:#fff!important;border:1px solid #870c52!important}
+body.h-home .h-header .h-nav .h-nav-cta:hover,body.h-home .h-header .h-nav .h-nav-cta:focus-visible{background:#b31f70!important;color:#fff!important;border-color:#b31f70!important}
+body.h-home .hs-screen-actions .h-btn-soft{border:1px solid #9e316e!important;color:#702044!important;background:#fff9fc!important}
+body.h-home .hs-screen-actions .h-btn-soft:hover,body.h-home .hs-screen-actions .h-btn-soft:focus-visible{color:#fff!important;background:#a51c65!important;border-color:#a51c65!important}
+@media(min-width:1100px){
+ .hs-screen-hero{min-height:0}
+ .hs-screen-intro{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:7px 0 0;z-index:3;gap:20px}
+ .hs-screen-title{font-size:clamp(32px,3vw,48px);margin:4px 0;line-height:1.08}
+ .hs-screen-kicker{font-size:10px;line-height:1.4}
+ .hs-screen-copy p{font-size:14px;line-height:1.4}
+ .hs-screen-art{aspect-ratio:auto;height:clamp(44.5vw,calc(100svh - 125px),56.25vw)}
+ .hs-screen-art>video,.hs-screen-art>.hs3-video-poster{object-fit:cover;object-position:center top}
+ .hs-screen-art::before{height:13%;background:linear-gradient(100deg,#f1def8,#fbd5ec);mask-image:linear-gradient(#000 10%,transparent 100%);-webkit-mask-image:linear-gradient(#000 10%,transparent 100%)}
+ .hs-screen-art::after{height:7%}
+}
