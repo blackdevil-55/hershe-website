@@ -1,0 +1,38 @@
+name: Install approved HerShe character illustration
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/install-character.yml'
+      - '.restore/hero-part*.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Verify complete image and install
+        run: |
+          python3 - <<'PY'
+          import pathlib,base64,hashlib
+          parts=[pathlib.Path('.restore/hero-part'+str(i)+'.b64').read_text().strip() for i in range(3)]
+          expected_lengths=[3200,3200,3136]
+          assert [len(x) for x in parts]==expected_lengths, 'Artwork part length mismatch'
+          source=base64.b64decode(''.join(parts),validate=True)
+          expected='e4be1a8f4d0538698211f84e0bf1aa2d0640ee70853f69fd17a777b0b8608f5e'
+          actual=hashlib.sha256(source).hexdigest()
+          if actual!=expected:raise SystemExit('Artwork checksum mismatch '+actual)
+          pathlib.Path('assets/hero-art.webp').write_bytes(source)
+          print('PASS: Exact source verified ('+str(len(source))+' bytes)')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero-art.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Install expressive HerShe woman illustration"
+            git push
+          fi
