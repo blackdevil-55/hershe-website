@@ -1,0 +1,11 @@
+{
+  "brand": "HerShe",
+  "license": "Original project-generated models and images; approved logo asset preserved",
+  "models": [
+    "hershe-wellness-orbit.glb",
+    "hershe-period-calendar.glb",
+    "hershe-community-bubbles.glb"
+  ],
+  "renderer": "Native WebGL procedural sculpture with responsive SVG fallback",
+  "video": "hero-story.mp4, user-supplied animation transcoded H264, muted autoplay"
+}
