@@ -94,3 +94,6 @@
    const anchor=nav.querySelector('a[href="journal.html"]');nav.insertBefore(a,anchor||nav.querySelector("a.button"));
  }
 })();
+
+/* Consistent clear navigation across HerShe pages; original logo remains untouched. */
+(() => { const nav=document.querySelector("header nav"); if(!nav)return; const page=location.pathname.split("/").pop()||"index.html";const items=[["Home","index.html"],["Health Topics","health.html"],["Community","community.html"],["Stories","stories.html"],["Our App","app.html"],["About","about.html"]];nav.innerHTML=items.map(([n,u])=>'<a href="'+u+'"'+(page===u?' aria-current="page"':'')+'>'+n+'</a>').join("")+'<a class="button" href="health.html">Explore Health ↗</a>';})();
