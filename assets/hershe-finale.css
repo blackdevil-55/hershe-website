@@ -119,3 +119,63 @@ body.h-home{animation:hs3-page-in .4s ease-out both}
 .hs3-calendar-copy>p{max-width:510px;line-height:1.75;color:#735d70}
 .hs3-calendar-copy .hs3-smallprint{font-size:11px;color:#946d85;margin-top:20px}
 @media(max-width:700px){.hs3-calendar-grid{grid-template-columns:1fr;gap:0}.hs3-calendar-art{min-height:320px;order:1}.hs3-calendar-copy{order:0}.hs3-calendar-section{padding:60px 0}.hs3-calendar-copy h2{font-size:38px}}
+
+
+/* HerShe bold cinematic hero — continuous illustrated video, not a player UI. */
+.h-hero{padding-top:42px;background:#f9eafa!important}
+.h-hero .h-hero-intro{max-width:1280px!important}
+.h-hero h1{
+  max-width:1240px!important;
+  margin:18px auto 20px!important;
+  font-family:"DM Sans",system-ui,sans-serif!important;
+  font-size:clamp(46px,6vw,92px)!important;
+  font-weight:900!important;
+  line-height:1.015!important;
+  letter-spacing:-.07em!important;
+  color:#4e133a!important;
+  text-wrap:balance;
+}
+.h-hero h1 span{color:#d70e77!important;font-weight:900!important}
+.h-hero-intro .h-eyebrow{
+  font-size:12px!important;
+  font-weight:900!important;
+  letter-spacing:.2em!important;
+  border:1px solid #7e2d6d47!important;
+  background:#fff6fd!important;
+  color:#782052!important;
+}
+.h-hero-intro p{font-size:clamp(17px,1.5vw,22px)!important;font-weight:650!important;line-height:1.55!important;color:#5c3554!important}
+.h-hero-actions .h-btn{font-weight:900!important;font-size:14px!important;box-shadow:0 10px 25px #8c10522b}
+.hs3-video-shell{max-width:1270px!important;margin-top:32px!important}
+.hs3-video-frame{
+ aspect-ratio:16/9!important;
+ border-radius:28px!important;
+ background:#f7e0f0!important;
+ box-shadow:0 26px 72px #70204431!important;
+ transform:none!important;
+ transition:none!important;
+}
+.hs3-video-frame video{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ background:#f7e0f0!important;
+ border:0!important;
+}
+.hs3-video-actions{justify-content:center!important;gap:36px!important;font-weight:900!important;color:#662044!important;letter-spacing:.07em!important}
+.hs3-video-actions span:last-child{font-size:10px!important;color:#c92376!important}
+.hs3-cinema-screen video{object-fit:contain!important}
+#hs3-cinema-play{display:none!important}
+.hs3-orbit-copy h2,.hs3-cinema h2{font-weight:800!important;font-size:clamp(44px,4.9vw,72px)!important}
+@media(max-width:680px){
+ .h-hero{padding-top:24px!important}
+ .h-hero h1{font-size:clamp(38px,9vw,56px)!important;line-height:1.045!important;letter-spacing:-.065em!important}
+ .h-hero-intro p{font-size:15px!important}
+ .hs3-video-shell{margin-top:20px!important}
+ .hs3-video-frame{aspect-ratio:16/9!important;border-radius:16px!important}
+ .hs3-video-frame video{object-fit:contain!important;object-position:center!important}
+ .hs3-video-actions{font-size:9px!important;gap:8px!important;padding:12px 0!important}
+ .hs3-video-actions span:last-child{font-size:8px!important}
+}
