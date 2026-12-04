@@ -41,3 +41,25 @@ jobs:
           assert 'assets/logo.svg' in (root/'index.html').read_text()
           print('PASS: '+str(len(pages))+' HTML routes, no broken internal links, hero artwork '+str(img.size))
           PY
+      - name: Verify health ticker actually moves in Chromium
+        run: |
+          python3 -m pip install playwright -q
+          python3 -m playwright install --with-deps chromium
+          python3 -m http.server 8765 > /tmp/hershe-http.log 2>&1 &
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width in (1440,390):
+                  page=browser.new_page(viewport={"width":width,"height":900})
+                  page.goto("http://127.0.0.1:8765/index.html",wait_until="domcontentloaded")
+                  track=page.locator("#hs-health-ticker .hs-ticker-track")
+                  track.scroll_into_view_if_needed()
+                  first=track.evaluate("(el)=>getComputedStyle(el).transform")
+                  page.wait_for_timeout(1200)
+                  second=track.evaluate("(el)=>getComputedStyle(el).transform")
+                  assert first!=second, (width,first,second)
+                  print("PASS: ticker moves",width,first,second)
+                  page.close()
+              browser.close()
+          PY
