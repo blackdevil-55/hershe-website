@@ -63,3 +63,11 @@ body footer.hs-site-footer .h-foot-links{display:flex!important;position:static!
 body footer.hs-site-footer .h-foot-links a{color:#ffdeec!important;text-decoration:none;font-size:13px}
 body footer.hs-site-footer .h-fine{border-top:1px solid #ffffff28;margin-top:37px;padding-top:15px;font-size:11px;color:#eacbd9}
 @media(max-width:680px){body footer.hs-site-footer .h-footer-grid{flex-direction:column;gap:24px}body footer.hs-site-footer .h-foot-links{justify-content:flex-start;margin:0}}
+
+/* Bright, high-contrast brand signature against the plum footer. */
+body footer.hs-site-footer{background:radial-gradient(ellipse at 12% 0%,#64233f 0%,transparent 52%),linear-gradient(115deg,#351b29,#291522)!important}
+body footer.hs-site-footer .h-brand{position:relative;isolation:isolate;width:172px!important;min-width:172px!important;height:144px!important;padding:12px!important;border-radius:24px!important;background:linear-gradient(145deg,#fffdfd 8%,#fff1f6 65%,#f2e5fa)!important;border:1px solid #fff!important;box-shadow:0 12px 32px #16071355,0 0 28px #e99ab82e;transition:transform .25s ease,box-shadow .25s ease}
+body footer.hs-site-footer .h-brand img{opacity:1!important;mix-blend-mode:normal!important;filter:none!important}
+body footer.hs-site-footer .h-brand:hover,body footer.hs-site-footer .h-brand:focus-visible{transform:translateY(-3px);box-shadow:0 15px 34px #16071366,0 0 34px #f3a0c34d}
+body footer.hs-site-footer p{font-size:14px;color:#ffe7f1!important;margin-top:16px}
+@media(prefers-reduced-motion:reduce){body footer.hs-site-footer .h-brand{transition:none!important;transform:none!important}}
