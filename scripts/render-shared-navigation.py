@@ -1,7 +1,7 @@
 """Render one canonical navigation on every published HerShe page."""
 from pathlib import Path
 import re
-VERSION = "20261205-nav8"
+VERSION = "20261205-nav9"
 ITEMS = [("index.html","Home"),("about.html","About"),("health.html","Health Topics"),("app.html","Our App"),("community.html","Community"),("journal.html","Journal"),("faq.html","FAQ")]
 OTHER = {"404.html","contact.html","privacy.html","terms.html","partners.html","newsletter.html","campaigns.html","families.html","guidelines.html"}
 def header(name):
