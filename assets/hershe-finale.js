@@ -121,3 +121,43 @@
  button.onclick=()=>{if(typeof dialog.showModal==='function')dialog.showModal();else location.href=main};document.body.append(button);
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 })();
+
+;(()=>{
+ const id='G-YJBJ2NQ0L8',key='hershe_analytics_consent_v1';
+ const pages={'':'Home','index.html':'Home','about.html':'About','app.html':'App','partners.html':'Collaborations','contact.html':'Contact','privacy.html':'Privacy'};
+ const page=location.pathname.split('/').pop()||'';
+ const eligible=Object.prototype.hasOwnProperty.call(pages,page)&&!location.search;
+ let consent=null,started=false;
+ try{consent=localStorage.getItem(key)}catch(e){}
+ window['ga-disable-'+id]=true;
+ function start(){
+  if(!eligible||started||consent!=='yes')return;
+  started=true;window['ga-disable-'+id]=false;
+  window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  const g=window.gtag;
+  g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  g('consent','update',{analytics_storage:'granted'});
+  g('js',new Date());
+  g('set',{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:'',page_title:pages[page]+' | HerShe'});
+  g('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  g('event','page_view');
+  const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;tag.referrerPolicy='no-referrer';document.head.append(tag);
+  document.addEventListener('click',e=>{if(consent!=='yes')return;const el=e.target.closest('a,button');if(!el)return;let event='';
+   if(el.id==='hershe-wa-float')event='community_finder_open';
+   else if(el.tagName==='A'&&el.href.startsWith('https://chat.whatsapp.com/CmLK5nUAKVg8W8UVsmzEId'))event='community_join_click';
+   else if(el.tagName==='A'&&el.href.startsWith('https://www.instagram.com/join.hershe/'))event='instagram_click';
+   else if(el.tagName==='A'&&el.href.startsWith('https://www.youtube.com/@Join.HerShe'))event='youtube_click';
+   else if(el.tagName==='A'&&el.getAttribute('href')==='app.html#early-access')event='early_access_click';
+   if(event)g('event',event);
+  });
+ }
+ function save(value){consent=value;try{localStorage.setItem(key,value)}catch(e){}if(value==='yes')start();else{window['ga-disable-'+id]=true;if(started){window.gtag('consent','update',{analytics_storage:'denied'});location.reload();}}}
+ const panel=document.createElement('section');panel.id='hershe-analytics-preferences';panel.setAttribute('aria-label','Analytics preferences');
+ panel.style.cssText='box-sizing:border-box;position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;width:min(360px,calc(100% - 24px));background:#fff9fc;color:#702044;border:1px solid #e4c3d5;border-radius:16px;padding:16px;box-shadow:0 8px 32px #70204430;font:14px/1.5 system-ui,sans-serif';
+ const p=document.createElement('p');p.textContent='Allow optional analytics to help us improve HerShe? We limit measurement to general website pages.';p.style.margin='0 0 12px';panel.append(p);
+ const privacy=document.createElement('a');privacy.href='privacy.html';privacy.textContent='Privacy notice';privacy.style.cssText='display:block;color:#702044;text-decoration:underline;margin-bottom:10px';panel.append(privacy);
+ for(const [label,value] of [['Allow analytics','yes'],['Decline','no']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='border:1px solid #702044;border-radius:20px;padding:8px 12px;margin-right:6px;cursor:pointer;background:'+(value==='yes'?'#702044;color:white':'white;color:#702044');b.onclick=()=>{panel.hidden=true;save(value)};panel.append(b)}
+ panel.hidden=!(eligible&&consent===null);document.body.append(panel);
+ const footer=document.querySelector('footer');if(footer){const b=document.createElement('button');b.type='button';b.textContent='Analytics preferences';b.style.cssText='display:block;margin:12px auto;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit';b.onclick=()=>{panel.hidden=!panel.hidden};footer.append(b)}
+ start();
+})();
